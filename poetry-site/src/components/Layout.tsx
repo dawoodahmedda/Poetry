@@ -9,24 +9,33 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div
       style={{
         minHeight: "100vh",
-        background: dark ? "#0f0f0f" : "#f8f5f0",
-        color: dark ? "#fff" : "#000",
-        fontFamily: "Georgia, serif"
+        background: dark ? "#0f0f0f" : "#faf6f0",
+        color: dark ? "#ffffff" : "#1a1a1a",
+        fontFamily: "Georgia, serif",
+        transition: "0.5s"
       }}
     >
-      {/* Top Bar */}
+      {/* TOP NAV */}
       <div
         style={{
           padding: "18px 8%",
           borderBottom: dark
-            ? "1px solid rgba(255,255,255,0.1)"
-            : "1px solid rgba(0,0,0,0.08)",
+            ? "1px solid rgba(255,255,255,0.08)"
+            : "1px solid #e6c9a8",
           display: "flex",
-          justifyContent: "space-between"
+          justifyContent: "space-between",
+          alignItems: "center"
         }}
       >
-        <Link to="/" style={{ textDecoration: "none", color: "inherit" }}>
-          Poetry Collection
+        <Link
+          to="/"
+          style={{
+            textDecoration: "none",
+            color: "inherit",
+            fontSize: "1.2rem"
+          }}
+        >
+          Marco
         </Link>
 
         <button
@@ -34,7 +43,9 @@ export default function Layout({ children }: { children: ReactNode }) {
           style={{
             padding: "10px 18px",
             borderRadius: "25px",
-            border: "1px solid #777",
+            border: dark
+              ? "1px solid #444"
+              : "1px solid #e6c9a8",
             background: "transparent",
             cursor: "pointer",
             color: "inherit"
